@@ -127,6 +127,25 @@ def test_preflight_bars_seen_zero_is_not_missing():
     print("ok preflight bars_seen")
 
 
+def test_live_preflight_dna_gate_is_dna_sourced():
+    """DNA-owned knobs must come from the DNA, never a literal in the gate.
+
+    Regression for #27: the clip moved 0.25 -> 0.125 in the DNA and the live
+    overlays, but a hard-coded copy in scripts/live_preflight.py made the LIVE
+    readiness gate fail with "max_alloc_pct=0.125 expected 0.25".
+    """
+    from scripts.live_preflight import check_dna
+
+    for rel in (
+        "config/trend_rotation_25_max8_rotate.json",
+        "config/live_paper.json",
+        "config/live_production.json",
+        "config/live_micro.json",
+    ):
+        assert check_dna(ROOT / rel) == [], rel
+    print("ok preflight dna sourced from DNA")
+
+
 if __name__ == "__main__":
     test_node_lock_exclusive()
     test_bar_freshness()
@@ -134,4 +153,5 @@ if __name__ == "__main__":
     test_normalize_pem_secret()
     test_ccxt_pins_retail_portfolio()
     test_preflight_bars_seen_zero_is_not_missing()
+    test_live_preflight_dna_gate_is_dna_sourced()
     print("ALL P1 OPS PASS")

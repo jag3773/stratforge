@@ -9,7 +9,7 @@ fine while equity is red) is scored against those snapshots. That is a
 go / no-go for *adding size*, not a birth-date guarantee.
 
 Production DNA SSOT: config/trend_rotation_25_max8_rotate.json
-  max_alloc_pct=0.25, max_concurrent=8, rotate_when_full=true,
+  max_alloc_pct=0.125, max_concurrent=8, rotate_when_full=true,
   rotate_min_hold_bars=14, CASH, entry_mode=breakout, exit_mode=slow_ema,
   atr_stop_mult=0.0. Overlapping monthly windows are sensitivity, not 12
   independent OOS proofs.
