@@ -407,13 +407,14 @@ def test_paper_uses_same_risk_caps():
     from risk_limits import RiskLimits, limits_from_config
     from strategies.paper_executor import PaperExecutor
 
-    from strategies.config_load import load_config
+    from strategies.config_load import DNA_INCLUDE, load_config
 
     cfg = load_config(ROOT / "config" / "live_paper.json")
+    dna = load_config(ROOT / DNA_INCLUDE)
     assert "risk" in cfg
     lim = limits_from_config(cfg)
-    assert lim.max_concurrent == 8
-    assert abs(lim.max_alloc_pct - 0.125) < 1e-9
+    assert lim.max_concurrent == dna["max_concurrent"]
+    assert abs(lim.max_alloc_pct - float(dna["max_alloc_pct"])) < 1e-9
     with tempfile.TemporaryDirectory() as td:
         tight = RiskLimits(
             max_position_notional_usd=1,

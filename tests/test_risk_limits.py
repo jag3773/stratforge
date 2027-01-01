@@ -174,15 +174,17 @@ def test_zero_dollar_caps_mean_percent_only():
 
 
 def test_live_micro_is_percent_sized():
-    from strategies.config_load import load_config
+    from strategies.config_load import DNA_INCLUDE, load_config
 
     cfg = load_config(ROOT / "config" / "live_micro.json")
+    dna = load_config(ROOT / DNA_INCLUDE)
     lim = limits_from_config(cfg)
     assert abs(float(cfg["start_usd"]) - 250.0) < 1e-9
     assert float(lim.max_position_notional_usd or 0) == 0.0
     assert float(lim.max_total_notional_usd or 0) == 0.0
     assert abs(lim.daily_loss_halt_pct - 0.10) < 1e-9
-    assert abs(lim.max_alloc_pct - 0.125) < 1e-9
+    # The risk block must agree with the DNA, not a hard-coded clip.
+    assert abs(lim.max_alloc_pct - float(dna["max_alloc_pct"])) < 1e-9
 
 
 if __name__ == "__main__":
