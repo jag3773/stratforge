@@ -182,7 +182,7 @@ def test_live_micro_is_percent_sized():
     assert float(lim.max_position_notional_usd or 0) == 0.0
     assert float(lim.max_total_notional_usd or 0) == 0.0
     assert abs(lim.daily_loss_halt_pct - 0.10) < 1e-9
-    assert abs(lim.max_alloc_pct - 0.25) < 1e-9
+    assert abs(lim.max_alloc_pct - 0.125) < 1e-9
 
 
 if __name__ == "__main__":
