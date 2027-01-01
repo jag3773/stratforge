@@ -80,9 +80,12 @@ def test_live_files_include_ssot_and_resolve():
         assert raw.get(INCLUDE_KEY) == DNA_INCLUDE
         assert copied_dna_keys(raw) == []
         cfg = load_config(ROOT / rel)
+        dna = load_config(ROOT / DNA_INCLUDE)
         assert cfg["mode"] == "breakout"
-        assert cfg["max_concurrent"] == 8
-        assert cfg["max_alloc_pct"] == 0.125
+        # Compare against the DNA, never a literal: an overlay must resolve to
+        # whatever the strategy file says, so a knob change cannot break CI.
+        assert cfg["max_concurrent"] == dna["max_concurrent"]
+        assert cfg["max_alloc_pct"] == dna["max_alloc_pct"]
         assert bool(cfg["rotate_when_full"]) is True
         assert cfg["rotate_min_hold_bars"] == 14
         assert cfg["account_type"] == "CASH"
