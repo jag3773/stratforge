@@ -7,6 +7,16 @@ from pathlib import Path
 from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parents[1] / "results" / "backtests"
+SSOT_CONFIG = (
+    Path(__file__).resolve().parents[1] / "config" / "trend_rotation_25_max8_rotate.json"
+)
+
+
+def ssot_dna() -> dict:
+    """Read the production DNA so the generated README cannot drift from it."""
+    if not SSOT_CONFIG.is_file():
+        return {}
+    return json.loads(SSOT_CONFIG.read_text())
 
 
 def load_json(rel: str):
@@ -64,11 +74,15 @@ def fmt_stats(s):
 
 
 def main() -> None:
+    dna = ssot_dna()
     sections = [
         (
             "monthly_history_max8_rotate",
             "PRODUCTION DNA / leading candidate",
-            "config/trend_rotation_25_max8_rotate.json (max_alloc=0.25, max_concurrent=8, rotate_when_full, hold=14)",
+            f"config/trend_rotation_25_max8_rotate.json "
+            f"(max_alloc={dna.get('max_alloc_pct')}, "
+            f"max_concurrent={dna.get('max_concurrent')}, rotate_when_full, "
+            f"hold={dna.get('rotate_min_hold_bars')})",
             "CASH monthly births ~2023-07→2026-07 → end 2026-08-02",
             "monthly_history_max8_rotate/rollup.json",
         ),
@@ -120,8 +134,10 @@ def main() -> None:
         "on `.venv` (Phase 0). Figures remain the evidence base for strategy selection.",
         "",
         "**Production strategy:** `trend_rotation_25_max8_rotate`",
-        "(`max_alloc_pct=0.25`, `max_concurrent=8`, `rotate_when_full=true`,",
-        "`rotate_min_hold_bars=14`, CASH spot).",
+        f"(`max_alloc_pct={dna.get('max_alloc_pct')}`, "
+        f"`max_concurrent={dna.get('max_concurrent')}`, "
+        f"`rotate_when_full={str(dna.get('rotate_when_full', True)).lower()}`, ",
+        f"`rotate_min_hold_bars={dna.get('rotate_min_hold_bars')}`, CASH spot).",
         "",
         "## Index",
         "",

@@ -22,17 +22,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import stratforge  # noqa: E402,F401
 
+# Identity knobs pinned to the production DNA. Risk knobs owned by the DNA
+# file (max_alloc_pct, max_concurrent) are NOT literals here — they are read
+# from DNA_INCLUDE in check_dna, so a DNA change cannot break this gate.
 PROD_DNA = {
     "strategy_id": "trend_rotation_25_max8_rotate",
     "mode": "breakout",
     "channel_period": 60,
     "exit_mode": "slow_ema",
     "atr_stop_mult": 0.0,
-    "max_alloc_pct": 0.25,
-    "max_concurrent": 8,
     "rotate_when_full": True,
     "rotate_min_hold_bars": 14,
 }
+
+# DNA-owned knobs a live overlay must resolve to whatever the strategy file says.
+DNA_OWNED = ("max_alloc_pct", "max_concurrent")
 
 
 def _ok(msg: str) -> None:
@@ -52,10 +56,20 @@ def _load_json(path: Path) -> dict:
 
 
 def check_dna(cfg_path: Path) -> list[str]:
-    from strategies.config_load import load_config
+    from strategies.config_load import DNA_INCLUDE, load_config
 
     errs = []
     cfg = load_config(cfg_path)
+    # DNA-owned risk knobs are compared against the strategy file the overlay
+    # inherits, never a literal: a DNA knob change must not break this gate
+    # (root cause of the red main in #27; fixed for tests in #29).
+    dna = load_config(ROOT / DNA_INCLUDE)
+    for k in DNA_OWNED:
+        if cfg.get(k) != dna.get(k):
+            errs.append(
+                f"{cfg_path.name}: {k}={cfg.get(k)!r} must match DNA "
+                f"{DNA_INCLUDE} ({dna.get(k)!r})"
+            )
     for k, v in PROD_DNA.items():
         got = cfg.get(k)
         if k == "rotate_when_full":
@@ -63,8 +77,13 @@ def check_dna(cfg_path: Path) -> list[str]:
         if got != v:
             errs.append(f"{cfg_path.name}: {k}={got!r} expected {v!r}")
     risk = cfg.get("risk") or {}
-    if int(risk.get("max_concurrent", cfg.get("max_concurrent", 0))) != 8:
-        errs.append(f"{cfg_path.name}: risk.max_concurrent must be 8")
+    if int(risk.get("max_concurrent", cfg.get("max_concurrent", 0))) != int(
+        dna["max_concurrent"]
+    ):
+        errs.append(
+            f"{cfg_path.name}: risk.max_concurrent must match DNA "
+            f"({dna['max_concurrent']})"
+        )
     if not bool(cfg.get("long_only", True)):
         errs.append(f"{cfg_path.name}: long_only must be true")
     if str(cfg.get("account_type", "CASH")).upper() != "CASH":
