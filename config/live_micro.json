@@ -1,5 +1,5 @@
 {
-  "comment": "Micro-capital LIVE sleeve. DNA via _include (trend_rotation_25_max8_rotate). Percent sizing: clip = equity × max_alloc_pct (0.25). No dollar clip/book cap. Daily halt 10% of day-start equity. min_notional $5 only. Use only after paper soak + explicit LIVE approval.",
+  "comment": "Micro-capital LIVE sleeve. DNA via _include (trend_rotation_25_max8_rotate). Percent sizing: clip = equity × max_alloc_pct (0.125, 1/8). No dollar clip/book cap. Daily halt 10% of day-start equity. min_notional $5 only. Use only after paper soak + explicit LIVE approval.",
   "strategy_id": "trend_rotation_25_max8_rotate",
   "_include": "config/trend_rotation_25_max8_rotate.json",
   "node_mode_default": "live",
@@ -16,7 +16,7 @@
     "daily_loss_halt_usd": 0,
     "daily_loss_halt_pct": 0.10,
     "max_leverage": 1.0,
-    "max_alloc_pct": 0.25,
+    "max_alloc_pct": 0.125,
     "max_concurrent": 8,
     "long_only": true,
     "allowed_products": ["spot"],

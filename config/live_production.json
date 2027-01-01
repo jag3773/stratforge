@@ -15,7 +15,7 @@
     "daily_loss_halt_usd": 0,
     "daily_loss_halt_pct": 0.10,
     "max_leverage": 1.0,
-    "max_alloc_pct": 0.25,
+    "max_alloc_pct": 0.125,
     "max_concurrent": 8,
     "long_only": true,
     "allowed_products": [
