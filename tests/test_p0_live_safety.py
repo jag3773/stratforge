@@ -413,7 +413,7 @@ def test_paper_uses_same_risk_caps():
     assert "risk" in cfg
     lim = limits_from_config(cfg)
     assert lim.max_concurrent == 8
-    assert abs(lim.max_alloc_pct - 0.25) < 1e-9
+    assert abs(lim.max_alloc_pct - 0.125) < 1e-9
     with tempfile.TemporaryDirectory() as td:
         tight = RiskLimits(
             max_position_notional_usd=1,

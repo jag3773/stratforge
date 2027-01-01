@@ -24,7 +24,7 @@ PROD = {
     "channel_period": 60,
     "exit_mode": "slow_ema",
     "atr_stop_mult": 0.0,
-    "max_alloc_pct": 0.25,
+    "max_alloc_pct": 0.125,
     "max_concurrent": 8,
     "rotate_when_full": True,
     "rotate_min_hold_bars": 14,

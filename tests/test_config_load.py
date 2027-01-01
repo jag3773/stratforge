@@ -82,7 +82,7 @@ def test_live_files_include_ssot_and_resolve():
         cfg = load_config(ROOT / rel)
         assert cfg["mode"] == "breakout"
         assert cfg["max_concurrent"] == 8
-        assert cfg["max_alloc_pct"] == 0.25
+        assert cfg["max_alloc_pct"] == 0.125
         assert bool(cfg["rotate_when_full"]) is True
         assert cfg["rotate_min_hold_bars"] == 14
         assert cfg["account_type"] == "CASH"
