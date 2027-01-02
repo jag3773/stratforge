@@ -7,7 +7,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(os.environ.get("NAUTILUS_ROOT", Path(__file__).resolve().parents[1]))
+ROOT = Path(os.environ.get("STRATFORGE_STATE", Path(__file__).resolve().parents[1]))
 REPORT = Path(os.environ.get("SRE_DAILY_REPORT", str(ROOT / "data" / "sre_daily_latest.md")))
 MAX_AGE_SEC = float(os.environ.get("SRE_REPORT_MAX_AGE_SEC", 6 * 3600))
 GREEN_LINE = os.environ.get("SRE_GREEN_LINE", "✅ SRE check clean.")

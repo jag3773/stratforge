@@ -7,7 +7,7 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(os.environ.get("NAUTILUS_ROOT", Path(__file__).resolve().parents[1]))
+ROOT = Path(os.environ.get("STRATFORGE_STATE", Path(__file__).resolve().parents[1]))
 SRC = [
     ROOT / "data" / "execution_log.jsonl",
     ROOT / "data" / "execution_log_live.jsonl",

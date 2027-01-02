@@ -12,8 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(
-    os.environ.get("PRO_TRADER_ROOT")
-    or os.environ.get("NAUTILUS_ROOT")
+    os.environ.get("STRATFORGE_STATE")
     or Path(__file__).resolve().parents[1]
 )
 if str(ROOT) not in __import__("sys").path:

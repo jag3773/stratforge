@@ -11,7 +11,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(os.environ.get("NAUTILUS_ROOT", Path(__file__).resolve().parents[1]))
+ROOT = Path(os.environ.get("STRATFORGE_STATE", Path(__file__).resolve().parents[1]))
 FEED_MAX_AGE_SEC = float(os.environ.get("HEALTH_MAX_AGE_SEC", 20 * 60))
 DONCH_DAILY_CLOSE_MAX_AGE_SEC = 26 * 3600
 
